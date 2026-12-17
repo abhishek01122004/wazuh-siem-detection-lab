@@ -1,0 +1,21 @@
+enabled: true
+status: "experimental"
+level: "high"
+metadata:
+  title: "Failed SSH login for root"
+  description: "Failed authentication attempt on the root account"
+logsource:
+  product: "custom-lab"
+detection:
+  condition: "selection"
+  selection:
+    wazuh.integration.name: "system-auth"
+    event.action: "authentication-failure"
+    user.name: "root"
+mitre:
+  tactic:
+    id: ["TA0006"]
+    name: ["Credential Access"]
+  technique:
+    id: ["T1110"]
+    name: ["Brute Force"]
